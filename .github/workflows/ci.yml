@@ -32,7 +32,10 @@ permissions:
 jobs:
   engine-check:
     name: Production, CPU runtime, native builds, and sanitizers
-    runs-on: blacksmith-6vcpu-macos-27
+    # Blacksmith serves only the upstream repo. A fork runs these jobs only
+    # when vars.SPLASH_MACOS_RUNNER names a macOS runner label it has.
+    if: ${{ github.repository == 'incoai/splash' || vars.SPLASH_MACOS_RUNNER != '' }}
+    runs-on: ${{ vars.SPLASH_MACOS_RUNNER || 'blacksmith-6vcpu-macos-27' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,7 +55,10 @@ jobs:
 
   python-compatibility:
     name: Python compatibility ${{ matrix.python-version }}
-    runs-on: blacksmith-6vcpu-macos-27
+    # Blacksmith serves only the upstream repo. A fork runs these jobs only
+    # when vars.SPLASH_MACOS_RUNNER names a macOS runner label it has.
+    if: ${{ github.repository == 'incoai/splash' || vars.SPLASH_MACOS_RUNNER != '' }}
+    runs-on: ${{ vars.SPLASH_MACOS_RUNNER || 'blacksmith-6vcpu-macos-27' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
